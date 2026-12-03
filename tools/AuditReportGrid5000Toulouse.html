@@ -1,0 +1,71 @@
+────────────────────────────────────────────────────────────────────────
+  TOSCA ARCHITECTURAL AUDIT REPORT
+  Template : Grid5000-Toulouse  v1.0.0
+  TOSCA    : tosca_simple_yaml_1_3
+  Author   : Generated from Grid5000 Reference API
+────────────────────────────────────────────────────────────────────────
+
+  Summary: 0 CRITICAL  2 WARNING  5 INFO
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  [REDUND]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ⚠️  [WARNING ] REDUND-002  ·  estats
+     Single compute node in cluster — no redundancy
+     Cluster 'estats' has only one compute node. Any hardware failure
+     takes the entire cluster offline.
+     → Add at least one redundant node, or set up cross-cluster failover via Liqo.
+
+  ⚠️  [WARNING ] REDUND-002  ·  montcalm
+     Single compute node in cluster — no redundancy
+     Cluster 'montcalm' has only one compute node. Any hardware failure
+     takes the entire cluster offline.
+     → Add at least one redundant node, or set up cross-cluster failover via Liqo.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  [ACCEL]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🟡 [INFO    ] ACCEL-001  ·  Continuum
+     No NPU found in the continuum
+     No node declares an NPU accelerator. AI inference workloads must
+     run on CPU or FPGA.
+     → Consider adding an NPU-capable board if inference latency is a requirement.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  [ORCH]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🟡 [INFO    ] ORCH-001  ·  estats
+     No orchestrator defined for cluster
+     Cluster 'estats' has no orchestrator property set. Workload
+     deployment, scheduling, and lifecycle are entirely manual.
+     → Define orchestrator: bare-metal explicitly, or consider adding K3s for automation.
+
+  🟡 [INFO    ] ORCH-001  ·  montcalm
+     No orchestrator defined for cluster
+     Cluster 'montcalm' has no orchestrator property set. Workload
+     deployment, scheduling, and lifecycle are entirely manual.
+     → Define orchestrator: bare-metal explicitly, or consider adding K3s for automation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  [REDUND]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🟡 [INFO    ] REDUND-001  ·  Continuum
+     Only one aarch64 node in continuum — no arch-level redundancy
+     There is only one node with architecture 'aarch64': estats_nodes.
+     Workloads pinned to this architecture have no failover.
+     → Document architecture-specific workloads and plan cross-cluster failover via Liqo where possible.
+
+  🟡 [INFO    ] REDUND-001  ·  Continuum
+     Only one x86_64 node in continuum — no arch-level redundancy
+     There is only one node with architecture 'x86_64': montcalm_nodes.
+     Workloads pinned to this architecture have no failover.
+     → Document architecture-specific workloads and plan cross-cluster failover via Liqo where possible.
+
+────────────────────────────────────────────────────────────────────────
+  ✅  Audit passed — no CRITICAL findings.  Exit code: 0
+────────────────────────────────────────────────────────────────────────
